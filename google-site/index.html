@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LenderFunding.co.uk - B2B Infrastructure for Lenders. Decline monetisation, lender matching, API integration and capital deployment solutions.">
+    <meta name="keywords" content="lender infrastructure, decline monetisation, lender matching, API integration, capital deployment, B2B lending, fintech">
+    <title>LenderFunding.co.uk | B2B Lending Infrastructure & Decline Monetisation</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #3182ce;
+            --light: #f7fafc;
+            --dark: #1a202c;
+            --success: #38a169;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .stat-item p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .service-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .service-card li::before {
+            content: "✓";
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* USP Section */
+        .usp {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .usp-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .usp-text h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .usp-text p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .revenue-split {
+            background: linear-gradient(135deg, var(--success) 0%, #2f855a 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .revenue-split h3 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+        
+        .revenue-split p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        
+        /* Target Audience */
+        .audience {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .audience-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+        
+        .audience-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .audience-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Integration Section */
+        .integration {
+            padding: 80px 0;
+            background: var(--primary);
+            color: white;
+        }
+        
+        .integration-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .integration h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .integration p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .code-block {
+            background: var(--dark);
+            padding: 25px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .code-block .comment {
+            color: #68d391;
+        }
+        
+        .code-block .string {
+            color: #f6ad55;
+        }
+        
+        .code-block .keyword {
+            color: #90cdf4;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .testimonial-card p {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* Resources */
+        .resources {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        
+        .resource-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--dark);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .resource-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .resource-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-about p {
+            opacity: 0.7;
+            margin-top: 15px;
+        }
+        
+        .footer-links h4 {
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: white;
+            opacity: 0.7;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-grid,
+            .services-grid,
+            .usp-content,
+            .audience-grid,
+            .integration-content,
+            .testimonial-grid,
+            .resources-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Lender<span>Funding</span></div>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#integration">Integration</a></li>
+                <li><a href="#partners">Partners</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="https://lenderfunding.co.uk/contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>B2B Lending Infrastructure That Delivers</h1>
+            <p>Transform declined applications into revenue streams. Connect with our network of specialist lenders and unlock new capital deployment opportunities.</p>
+            <div class="cta-buttons">
+                <a href="https://lenderfunding.co.uk/demo" class="btn btn-primary">Request Demo</a>
+                <a href="https://lenderfunding.co.uk/api-docs" class="btn btn-secondary">API Documentation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>£2.4B+</h3>
+                    <p>Loans Facilitated Annually</p>
+                </div>
+                <div class="stat-item">
+                    <h3>150+</h3>
+                    <p>Lending Partners</p>
+                </div>
+                <div class="stat-item">
+                    <h3>70/30</h3>
+                    <p>Revenue Share Split</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24hrs</h3>
+                    <p>Average Integration Time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Services</h2>
+                <p>Comprehensive B2B lending infrastructure designed for banks, building societies, specialist lenders, and credit funds.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Decline Monetisation</h3>
+                    <p>Convert declined loan applications into a sustainable revenue stream by intelligently routing them to alternative lenders who can serve these customers.</p>
+                    <ul>
+                        <li>Automated decline capture and routing</li>
+                        <li>Real-time lender matching algorithms</li>
+                        <li>Full compliance and consent management</li>
+                        <li>Transparent conversion tracking</li>
+                    </ul>
+                    <a href="https://lenderfunding.co.uk/decline-monetisation" class="btn btn-primary">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <h3>Lender Matching</h3>
+                    <p>Our proprietary matching engine connects applications with the most suitable lenders from our extensive network, maximising approval rates and customer outcomes.</p>
+                    <ul>
+                        <li>AI-powered lender selection</li>
+                        <li>Multi-criteria matching algorithms</li>
+                        <li>Risk-appetite alignment</li>
+                        <li>Product-specific routing</li>
+                    </ul>
+                    <a href="https://lenderfunding.co.uk/lender-matching" class="btn btn-primary">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <h3>API Integration</h3>
+                    <p>Seamless, secure API integration that connects directly with your existing systems. Plug-and-play architecture means you can be live within 24 hours.</p>
+                    <ul>
+                        <li>RESTful API architecture</li>
+                        <li>Comprehensive documentation</li>
+                        <li>Sandbox testing environment</li>
+                        <li>Dedicated technical support</li>
+                    </ul>
+                    <a href="https://lenderfunding.co.uk/api-integration" class="btn btn-primary">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <h3>Capital Deployment</h3>
+                    <p>For credit funds and family offices seeking deployment opportunities, we provide access to quality deal flow across multiple lending verticals.</p>
+                    <ul>
+                        <li>Curated deal flow access</li>
+                        <li>Due diligence support</li>
+                        <li>Portfolio diversification</li>
+                        <li>Ongoing monitoring tools</li>
+                    </ul>
+                    <a href="https://lenderfunding.co.uk/capital-deployment" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USP Section -->
+    <section class="usp">
+        <div class="container">
+            <div class="usp-content">
+                <div class="usp-text">
+                    <h2>Industry-Leading Revenue Share</h2>
+                    <p>We believe in true partnership. That's why we offer the most competitive revenue share in the industry—70% of referral fees go directly to you.</p>
+                    <p>Unlike traditional aggregators who keep the majority of commissions, our model is built on transparency and mutual success. Your declines become our shared opportunity.</p>
+                    <p><strong>No hidden fees. No volume minimums. No long-term lock-ins.</strong></p>
+                    <p>Start monetising your declined applications today and see returns within your first month of integration.</p>
+                    <a href="https://lenderfunding.co.uk/revenue-calculator" class="btn btn-primary">Calculate Your Potential Revenue</a>
+                </div>
+                <div class="revenue-split">
+                    <h3>70/30</h3>
+                    <p>You keep 70% of all referral revenue</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="audience" id="partners">
+        <div class="container">
+            <div class="section-title">
+                <h2>Who We Partner With</h2>
+                <p>Our infrastructure serves the full spectrum of the UK lending ecosystem.</p>
+            </div>
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <div class="audience-icon">🏦</div>
+                    <h4>Banks</h4>
+                    <p>Transform regulatory-driven declines into customer goodwill and incremental revenue.</p>
+                </div>
+                <div class="audience-card">
+                    <div class="audience-icon">🏠</div>
+                    <h4>Building Societies</h4>
+                    <p>Serve members who fall outside traditional criteria whilst maintaining mutual values.</p>
+                </div>
+                <div class="audience-card">
+                    <div class="audience-icon">💼</div>
+                    <h4>Specialist Lenders</h4>
+                    <p>Access overflow applications from mainstream lenders matching your niche criteria.</p>
+                </div>
+                <div class="audience-card">
+                    <div class="audience-icon">📊</div>
+                    <h4>Credit Funds</h4>
+                    <p>Deploy capital efficiently across diverse, pre-vetted lending opportunities.</p>
+                </div>
+                <div class="audience-card">
+                    <div class="audience-icon">👨‍👩‍👧‍👦</div>
+                    <h4>Family Offices</h4>
+                    <p>Access alternative fixed-income opportunities with attractive risk-adjusted returns.</p>
+                </div>
+                <div class="audience-card">
+                    <div class="audience-icon">🚀</div>
+                    <h4>Fintech Lenders</h4>
+                    <p>Scale rapidly by tapping into established application flow from trusted sources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integration Section -->
+    <section class="integration" id="integration">
+        <div class="container">
+            <div class="integration-content">
+                <div>
+                    <h2>Plug-and-Play API Integration</h2>
+                    <p>Our RESTful API is designed for rapid deployment. With comprehensive documentation, sandbox environments, and dedicated technical support, most partners go live within 24 hours.</p>
+                    <p>Whether you're integrating with a legacy core banking system or a modern cloud-native platform, our flexible architecture adapts to your technical requirements.</p>
+                    <ul style="list-style: none; margin: 20px 0;">
+                        <li style="padding: 8px 0;">✓ OAuth 2.0 authentication</li>
+                        <li style="padding: 8px 0;">✓ Webhook event notifications</li>
+                        <li style="padding: 8px 0;">✓ Batch and real-time processing</li>
+                        <li style="padding: 8px 0;">✓ Full audit trail and logging</li>
+                    </ul>
+                    <a href="https://lenderfunding.co.uk/api-docs" class="btn btn-primary">View API Documentation</a>
+                </div>
+                <div class="code-block">
+                    <span class="comment">// Submit a declined application</span><br>
+                    <span class="keyword">POST</span> /api/v2/applications<br><br>
+                    {<br>
+                    &nbsp;&nbsp;<span class="string">"application_id"</span>: "APP-12345",<br>
+                    &nbsp;&nbsp;<span class="string">"decline_reason"</span>: "affordability",<br>
+                    &nbsp;&nbsp;<span class="string">"loan_amount"</span>: 15000,<br>
+                    &nbsp;&nbsp;<span class="string">"loan_purpose"</span>: "debt_consolidation",<br>
+                    &nbsp;&nbsp;<span class="string">"applicant"</span>: {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"consent_given"</span>: true,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"credit_score"</span>: 580<br>
+                    &nbsp;&nbsp;}<br>
+                    }<br><br>
+                    <span class="comment">// Response: Matched lenders</span><br>
+                    {<br>
+                    &nbsp;&nbsp;<span class="string">"matches"</span>: 3,<br>
+                    &nbsp;&nbsp;<span class="string">"estimated_conversion"</span>: "67%"<br>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trusted by Leading Lenders</h2>
+                <p>Hear from partners who have transformed their decline handling with LenderFunding.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"LenderFunding has completely changed how we view declined applications. What was once a cost centre is now generating significant monthly revenue."</p>
+                    <div class="testimonial-author">James Richardson</div>
+                    <div class="testimonial-role">Head of Digital, Regional Building Society</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The API integration was remarkably smooth. We were live within 18 hours and saw our first conversion the same day. The technical support is outstanding."</p>
+                    <div class="testimonial-author">Sarah Mitchell</div>
+                    <div class="testimonial-role">CTO, Specialist Motor Finance</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"As a credit fund, accessing quality deal flow has always been challenging. LenderFunding's platform provides exactly the diversification we needed."</p>
+                    <div class="testimonial-author">Michael Chen</div>
+                    <div class="testimonial-role">Investment Director, Alternative Credit Fund</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Monetise Your Declines?</h2>
+            <p>Join 150+ lenders already generating revenue from previously lost opportunities. No setup fees, no minimum volumes.</p>
+            <div class="cta-buttons">
+                <a href="https://lenderfunding.co.uk/get-started" class="btn btn-primary">Get Started Today</a>
+                <a href="https://lenderfunding.co.uk/schedule-call" class="btn btn-secondary">Schedule a Call</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="resources" id="resources">
+        <div class="container">
+            <div class="section-title">
+                <h2>Resources & Insights</h2>
+                <p>Expert guides, calculators, and industry analysis to help you optimise your lending operations.</p>
+            </div>
+            <div class="resources-grid">
+                <a href="https://lenderfunding.co.uk/guides/decline-monetisation" class="resource-card">
+                    <h4>📘 Decline Monetisation Guide</h4>
+                    <p>Complete guide to implementing a decline monetisation strategy.</p>
+                </a>
+                <a href="https://lenderfunding.co.uk/calculators/revenue" class="resource-card">
+                    <h4>🧮 Revenue Calculator</h4>
+                    <p>Estimate your potential earnings from decline referrals.</p>
+                </a>
+                <a href="https://lenderfunding.co.uk/api-docs" class="resource-card">
+                    <h4>⚙️ API Documentation</h4>
+                    <p>Technical docs for seamless integration.</p>
+                </a>
+                <a href="https://lenderfunding.co.uk/case-studies" class="resource-card">
+                    <h4>📊 Case Studies</h4>
+                    <p>Real results from our lending partners.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo">Lender<span>Funding</span></div>
+                    <p>LenderFunding.co.uk provides B2B lending infrastructure connecting banks, building societies, specialist lenders, and credit funds across the UK.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="https://lenderfunding.co.uk/decline-monetisation">Decline Monetisation</a></li>
+                        <li><a href="https://lenderfunding.co.uk/lender-matching">Lender Matching</a></li>
+                        <li><a href="https://lenderfunding.co.uk/api-integration">API Integration</a></li>
+                        <li><a href="https://lenderfunding.co.uk/capital-deployment">Capital Deployment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://lenderfunding.co.uk/blog">Blog</a></li>
+                        <li><a href="https://lenderfunding.co.uk/guides">Guides</a></li>
+                        <li><a href="https://lenderfunding.co.uk/api-docs">API Docs</a></li>
+                        <li><a href="https://lenderfunding.co.uk/faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="https://lenderfunding.co.uk/about">About Us</a></li>
+                        <li><a href="https://lenderfunding.co.uk/contact">Contact</a></li>
+                        <li><a href="https://lenderfunding.co.uk/privacy">Privacy Policy</a></li>
+                        <li><a href="https://lenderfunding.co.uk/terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LenderFunding.co.uk. All rights reserved. Registered in England & Wales.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
